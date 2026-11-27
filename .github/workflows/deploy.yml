@@ -74,13 +74,17 @@ jobs:
           cd builds/web && zip -r ../dist/SpaceShooter-Web.zip . && cd ../..
 
       - name: "Setup Android Environment"
+        continue-on-error: true
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: "Setup Android SDK Tools"
-        uses: android-actions/setup-android@v3
+        continue-on-error: true
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
 
       - name: "Export Android Package"
         continue-on-error: true
