@@ -1,0 +1,112 @@
+name: "Build, Export & Release Space Shooter"
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  export:
+    name: "Export All Platforms"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout source"
+        uses: actions/checkout@v4
+
+      - name: "Install system utilities"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget unzip zip
+
+      - name: "Install Godot Engine and Export Templates"
+        run: |
+          GODOT_VERSION="4.7.2-stable"
+          echo "Downloading Godot ${GODOT_VERSION} Linux editor..."
+          wget -q https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip
+          unzip -q Godot_v${GODOT_VERSION}_linux.x86_64.zip
+          mv Godot_v${GODOT_VERSION}_linux.x86_64 godot
+          chmod +x godot
+          sudo mv godot /usr/local/bin/
+
+          echo "Downloading Godot ${GODOT_VERSION} export templates..."
+          wget -q https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz
+          mkdir -p ~/.local/share/godot/export_templates/4.7.2.stable
+          unzip -q Godot_v${GODOT_VERSION}_export_templates.tpz
+          mv templates/* ~/.local/share/godot/export_templates/4.7.2.stable/
+          rm -rf templates Godot_v${GODOT_VERSION}_export_templates.tpz Godot_v${GODOT_VERSION}_linux.x86_64.zip
+
+      - name: "Prepare Output Directories"
+        run: |
+          mkdir -p builds/windows builds/linux builds/macos builds/web builds/dist
+
+      - name: "Export Windows"
+        run: |
+          godot --headless --export-release "Windows Desktop" builds/windows/SpaceShooter.exe
+          cd builds/windows && zip -r ../dist/SpaceShooter-Windows-x86_64.zip . && cd ../..
+
+      - name: "Export Linux"
+        run: |
+          godot --headless --export-release "Linux/X11" builds/linux/SpaceShooter.x86_64
+          cd builds/linux && zip -r ../dist/SpaceShooter-Linux-x86_64.zip . && cd ../..
+
+      - name: "Export macOS"
+        run: |
+          godot --headless --export-release "macOS" builds/macos/SpaceShooter.zip
+          cp builds/macos/SpaceShooter.zip builds/dist/SpaceShooter-macOS.zip
+
+      - name: "Export Web (HTML5 / WebAssembly)"
+        run: |
+          godot --headless --export-release "Web" builds/web/index.html
+          cd builds/web && zip -r ../dist/SpaceShooter-Web.zip . && cd ../..
+
+      - name: "Upload Build Artifacts"
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-packages
+          path: builds/dist/
+
+      - name: "Configure GitHub Pages"
+        uses: actions/configure-pages@v5
+
+      - name: "Upload Pages Artifact"
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: builds/web/
+
+      - name: "Deploy to GitHub Pages"
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: "Publish GitHub Release"
+        uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/main'
+        with:
+          tag_name: "v1.0.0"
+          name: "SPACE-SHOOTER!! v1.0.0 Release"
+          body: |
+            ## SPACE-SHOOTER!! 🚀
+            
+            Playable game packages for all platforms and operating systems!
+            
+            ### 🌐 Play Online in Browser (Zero Install):
+            Play directly on mobile or desktop:
+            **https://vsa-abhinav.github.io/SpaceShooter/**
+            
+            ### 📦 Standalone Packages:
+            - **Windows (x86_64)**: `SpaceShooter-Windows-x86_64.zip` (Extract & run `SpaceShooter.exe`)
+            - **Linux (x86_64)**: `SpaceShooter-Linux-x86_64.zip` (Extract & run `SpaceShooter.x86_64`)
+            - **macOS (Universal)**: `SpaceShooter-macOS.zip` (Extract & run `Space Shooter.app`)
+            - **Web**: `SpaceShooter-Web.zip` (Deploy to any web host)
+          draft: false
+          prerelease: false
+          files: builds/dist/*

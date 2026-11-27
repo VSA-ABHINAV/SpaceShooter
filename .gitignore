@@ -20,3 +20,8 @@ desktop.ini
 *.bak
 *.orig
 *.rej
+
+# Local builds & distribution packages
+builds/
+*.pck
+
