@@ -47,7 +47,7 @@ jobs:
 
       - name: "Prepare Output Directories"
         run: |
-          mkdir -p builds/windows builds/linux builds/macos builds/web builds/dist
+          mkdir -p builds/windows builds/linux builds/macos builds/web builds/android builds/dist
 
       - name: "Export Windows"
         run: |
@@ -68,6 +68,29 @@ jobs:
         run: |
           godot --headless --export-release "Web" builds/web/index.html
           cd builds/web && zip -r ../dist/SpaceShooter-Web.zip . && cd ../..
+
+      - name: "Setup Android Environment"
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: "Setup Android SDK Tools"
+        uses: android-actions/setup-android@v3
+
+      - name: "Export Android Package"
+        continue-on-error: true
+        run: |
+          keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
+          godot --headless --editor --quit
+          echo "export/android/android_sdk_path=\"$ANDROID_HOME\"" >> ~/.config/godot/editor_settings-4.7.tres || true
+          echo "export/android/debug_keystore=\"$(pwd)/debug.keystore\"" >> ~/.config/godot/editor_settings-4.7.tres || true
+          echo "export/android/debug_keystore_user=\"androiddebugkey\"" >> ~/.config/godot/editor_settings-4.7.tres || true
+          echo "export/android/debug_keystore_pass=\"android\"" >> ~/.config/godot/editor_settings-4.7.tres || true
+          godot --headless --export-release "Android" builds/android/SpaceShooter.apk || true
+          if [ -f builds/android/SpaceShooter.apk ]; then
+            cp builds/android/SpaceShooter.apk builds/dist/SpaceShooter-Android.apk
+          fi
 
       - name: "Upload Build Artifacts"
         uses: actions/upload-artifact@v4
