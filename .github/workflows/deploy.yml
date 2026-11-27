@@ -50,21 +50,25 @@ jobs:
           mkdir -p builds/windows builds/linux builds/macos builds/web builds/android builds/dist
 
       - name: "Export Windows"
+        continue-on-error: true
         run: |
           godot --headless --export-release "Windows Desktop" builds/windows/SpaceShooter.exe
           cd builds/windows && zip -r ../dist/SpaceShooter-Windows-x86_64.zip . && cd ../..
 
       - name: "Export Linux"
+        continue-on-error: true
         run: |
           godot --headless --export-release "Linux/X11" builds/linux/SpaceShooter.x86_64
           cd builds/linux && zip -r ../dist/SpaceShooter-Linux-x86_64.zip . && cd ../..
 
       - name: "Export macOS"
+        continue-on-error: true
         run: |
           godot --headless --export-release "macOS" builds/macos/SpaceShooter.zip
           cp builds/macos/SpaceShooter.zip builds/dist/SpaceShooter-macOS.zip
 
       - name: "Export Web (HTML5 / WebAssembly)"
+        continue-on-error: true
         run: |
           godot --headless --export-release "Web" builds/web/index.html
           cd builds/web && zip -r ../dist/SpaceShooter-Web.zip . && cd ../..
