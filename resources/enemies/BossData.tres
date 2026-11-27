@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BossData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/BossData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+enemy_name = "Boss"
+max_health = 1500.0
+move_speed = 70.0
+contact_damage = 30.0
+score_value = 500
+xp_value = 250
+charge_speed = 400.0
+charge_duration = 0.6
+charge_telegraph = 0.8
+pursuit_duration = 3.0
+radial_interval = 4.0
+radial_count = 12
+radial_damage = 10.0
+radial_speed = 180.0
+boss_scale = 2.2

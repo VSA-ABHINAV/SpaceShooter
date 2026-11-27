@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/EnemyData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+enemy_name = "Shooter"
+max_health = 30.0
+move_speed = 85.0
+contact_damage = 8.0
+score_value = 30
+xp_value = 15
+

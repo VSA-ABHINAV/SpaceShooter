@@ -1,0 +1,22 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Export credentials (keystores, passwords) - never commit these
+export_credentials.cfg
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDE
+.idea/
+*.swp
+*~
+
+# Temporary files
+*.tmp
+*.bak
+*.orig
+*.rej

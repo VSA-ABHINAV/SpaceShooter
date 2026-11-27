@@ -1,0 +1,28 @@
+Music assets — CC0 (public domain)
+
+Both tracks were downloaded from OpenGameArt.org and are licensed CC0
+(no attribution required; credited here as a courtesy).
+
+1) menu_theme.ogg
+   Title: Deep Space Array
+   Author: Tozan
+   Source: https://opengameart.org/content/deep-space-array
+   License: CC0
+   Duration: ~104 s, loopable ambient piece
+
+2) gameplay_theme.ogg
+   Title: Space Music: Out There
+   Author: kripken
+   Source: https://opengameart.org/content/space-music-out-there
+   License: CC0
+   Duration: ~242 s, background music
+
+Original download URLs:
+https://opengameart.org/sites/default/files/Spacearray_0.ogg
+https://opengameart.org/sites/default/files/OutThere_0.ogg
+
+SHA-256:
+menu_theme.ogg     638F2526BEB8D24CA0168A62C6043C19753576A6332ED01BB30FB6150FBA568C
+gameplay_theme.ogg 6E02A32D963B84061CDEEC66CC852E731E367C93EF572AA169B1BAADBCDC20BA
+
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/

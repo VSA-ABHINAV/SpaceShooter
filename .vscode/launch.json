@@ -1,0 +1,33 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run Main Game",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "\"${workspaceFolder}/run_game.bat\"",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Debug Main Game",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "\"${workspaceFolder}/debug_game.bat\"",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Debug Main Game + Collisions",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "\"${workspaceFolder}/debug_game_collisions.bat\"",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Run Main Game — Compatibility",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "\"${workspaceFolder}/run_game_compatibility.bat\"",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

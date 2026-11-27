@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/Shooter.gd" id="1"]
+[ext_resource type="Texture2D" path="res://SpaceShooterRedux/PNG/Enemies/enemyBlack2.png" id="2"]
+[ext_resource type="Script" path="res://scripts/components/HealthComponent.gd" id="3"]
+[ext_resource type="AudioStream" path="res://SpaceShooterRedux/Bonus/sfx_laser2.ogg" id="4"]
+[ext_resource type="AudioStream" path="res://SpaceShooterRedux/Bonus/sfx_twoTone.ogg" id="5"]
+[ext_resource type="Resource" path="res://resources/enemies/ShooterData.tres" id="6"]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 21.0
+
+[sub_resource type="CircleShape2D" id="2"]
+radius = 22.5
+
+[node name="Shooter" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1")
+enemy_data = ExtResource("6")
+
+[node name="Visual" type="Node2D" parent="."]
+scale = Vector2(0.65, 0.65)
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual"]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3")
+max_health = 30.0
+
+[node name="ContactArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea"]
+shape = SubResource("2")
+
+[node name="FireAudio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4")
+bus = &"SFX"
+
+[node name="DeathAudio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5")
+bus = &"SFX"
+
