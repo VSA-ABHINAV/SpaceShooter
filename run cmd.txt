@@ -1,5 +1,0 @@
-.\run_game.bat
-# or for debugging:
-.\debug_game.bat
-# or for collision debugging:
-.\debug_game_collisions.bat
